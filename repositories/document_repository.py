@@ -12,3 +12,20 @@ class DocumentRepository:
     def save_chunks(self, document_id: str, chunks: list[DocumentChunk]) -> None:
         self.chunks[document_id] = chunks
 
+    
+    def list_documents (self) -> list[DocumentInfo]:
+        results = []
+        for document in self.documents.values():
+            document_chunks = self.chunks.get(document.id, [])
+            def list_documents(self) -> list[DocumentInfo]:
+
+                results.append(
+				DocumentInfo(
+					id=document.id,
+					filename=document.filename,
+					source_type=document.source_type,
+					chunk_count=len(document_chunks),
+				)
+			)
+
+            return results
