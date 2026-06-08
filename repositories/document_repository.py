@@ -17,9 +17,7 @@ class DocumentRepository:
         results = []
         for document in self.documents.values():
             document_chunks = self.chunks.get(document.id, [])
-            def list_documents(self) -> list[DocumentInfo]:
-
-                results.append(
+            results.append(
 				DocumentInfo(
 					id=document.id,
 					filename=document.filename,
