@@ -27,3 +27,15 @@ class DocumentRepository:
 			)
 
             return results
+        
+    def get_all_chunks(self) -> list[DocumentChunk]:
+        all_chunks = []
+
+        for chunks_for_document in self.chunks.values():
+            all_chunks.extend(chunks_for_document)
+
+        return all_chunks
+    
+    def clear(self) -> None:
+        self.documents.clear()
+        self.chunks.clear()
