@@ -39,3 +39,6 @@ class DocumentRepository:
     def clear(self) -> None:
         self.documents.clear()
         self.chunks.clear()
+
+    def __del__(self) -> None:
+        self.clear()
